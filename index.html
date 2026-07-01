@@ -1,0 +1,43 @@
+---
+layout: default
+title: 首页
+---
+<div class="home">
+  <div class="hero-section" style="padding:60px 0 40px;border-bottom:1px solid #eee;margin-bottom:40px;">
+    <h1 style="font-size:2.2em;margin-bottom:8px;">你好，我是 XX 👋</h1>
+    <p style="font-size:1.15em;color:#555;max-width:600px;">南京大学 · 城乡规划专业 · 大二学生</p>
+    <p style="color:#777;font-size:0.95em;max-width:600px;">关注空间规划与可持续发展，探索金融工程、政府管理与城乡规划的交叉研究</p>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;margin-bottom:40px;">
+    <div style="background:#f8f9fa;border-radius:8px;padding:24px;">
+      <h3>📐 城乡规划</h3>
+      <p style="color:#555;font-size:0.95em;">城市设计、GIS空间分析、交通规划、住区规划等课程项目与竞赛成果</p>
+    </div>
+    <div style="background:#f8f9fa;border-radius:8px;padding:24px;">
+      <h3>📊 金融工程</h3>
+      <p style="color:#555;font-size:0.95em;">数学建模、量化分析、空间经济学视角下的城市金融研究兴趣</p>
+    </div>
+    <div style="background:#f8f9fa;border-radius:8px;padding:24px;">
+      <h3>🏛️ 政府管理</h3>
+      <p style="color:#555;font-size:0.95em;">城市规划公共政策、城市治理、府际关系与跨区域协调机制</p>
+    </div>
+  </div>
+  <div>
+    <h2 style="font-size:1.5em;margin-bottom:20px;">📝 最近更新</h2>
+    {% assign recent = site.posts | slice: 0, 3 %}
+    {% if recent.size > 0 %}
+      {% for post in recent %}
+        <div style="margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid #eee;">
+          <h3 style="margin:0 0 4px;"><a href="{{ post.url }}" style="text-decoration:none;color:#2a7ae2;">{{ post.title }}</a></h3>
+          <span style="color:#999;font-size:0.85em;">{{ post.date | date: "%Y-%m-%d" }}</span>
+          <p style="margin:8px 0 0;color:#666;font-size:0.95em;">{{ post.excerpt | strip_html | truncate: 120 }}</p>
+        </div>
+      {% endfor %}
+    {% else %}
+      <p style="color:#999;">还没有文章，敬请期待！</p>
+    {% endif %}
+    {% if site.posts.size > 3 %}
+      <p><a href="/blog/" style="text-decoration:none;color:#2a7ae2;">查看全部文章 →</a></p>
+    {% endif %}
+  </div>
+</div>

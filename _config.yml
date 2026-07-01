@@ -1,0 +1,24 @@
+title: "XX | 南京大学 · 城乡规划"
+email: yourname@smail.nju.edu.cn
+description: >-
+  南京大学城乡规划专业学生 | 关注空间规划、金融工程与政府管理交叉领域
+baseurl: ""
+url: "https://yourname.github.io"
+github_username: yourname
+linkedin_username: 
+header_pages:
+  - academic.md
+  - blog.md
+  - about.md
+markdown: kramdown
+theme: minima
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+paginate: 5
+paginate_path: "/blog/page:num/"
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor
